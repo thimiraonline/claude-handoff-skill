@@ -29,7 +29,7 @@ All notable changes to the `/handoff` skill. Versions follow [Semantic Versionin
 
 ### Added
 - Optional PreCompact hook (`hooks/precompact-handoff.sh`): saves git state and the current next step to `handoff-history/auto/` before every compaction, keeping the newest 5. Resume, Update and Rebuild read these snapshots.
-- CLAUDE.md snippet (`templates/claude-md-snippet.md`): offered on Create and Rebuild so new sessions run `/handoff resume` on their own.
+- CLAUDE.md snippet (`templates/session-rules-snippet.md`): offered on Create and Rebuild so new sessions run `/handoff resume` on their own.
 - History settings: on Create and Rebuild, choose whether `handoff-history/` is committed or gitignored, and how many snapshots to keep (10, 5 or all). Stored in a new `_History:` header line; Update prunes old snapshots.
 - Example handoff (`examples/handoff.md`), MIT `LICENSE`, this changelog and a `VERSION` file.
 - Packaged `handoff.skill` attached to each GitHub release.

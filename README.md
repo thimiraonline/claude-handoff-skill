@@ -45,7 +45,7 @@ A small shell hook, installed by hand and not part of the plugin, can save a sna
 
 ### Optional: let every session resume on its own
 
-On Create and Rebuild, the skill offers to append a short `## Session handoff` block to the project's `CLAUDE.md` (see `skills/handoff/templates/claude-md-snippet.md`). With it, a new session resumes by itself, and Claude reminds you to update the handoff before you clear.
+On Create and Rebuild, the skill offers to append a short `## Session handoff` block to the project's `CLAUDE.md` (see `skills/handoff/templates/session-rules-snippet.md`). With it, a new session resumes by itself, and Claude reminds you to update the handoff before you clear.
 
 ## Files
 
@@ -63,7 +63,7 @@ plugins/handoff-session/          the plugin (this folder is what the directory 
     │   ├── mining.md             gathering state + conversation mining
     │   └── write-modes.md        Create / Update / Rebuild, self-check, history, close
     └── templates/
-        └── claude-md-snippet.md  lines for a project's CLAUDE.md
+        └── session-rules-snippet.md  lines for a project's CLAUDE.md
 docs/snapshot-hook.md             optional snapshot hook (installed by hand)
 assets/logo.svg                   logo source
 examples/handoff.md               sample filled handoff

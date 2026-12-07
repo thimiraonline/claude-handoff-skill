@@ -61,7 +61,7 @@ Record the answers in the header line `_History: keep <N | all> snapshots · <co
 
 ## CLAUDE.md snippet (Create and Rebuild only)
 
-Read `../templates/claude-md-snippet.md`. If the project's `CLAUDE.md` does not already contain the line `## Session handoff`, ask: "Add the handoff rules to this project's CLAUDE.md, so every new session reads handoff.md on its own?" (**Yes (Recommended)** / **No**). On Yes, append the snippet to `CLAUDE.md` (create the file if missing). Never rewrite existing CLAUDE.md content.
+Read `../templates/session-rules-snippet.md`. If the project's `CLAUDE.md` does not already contain the line `## Session handoff`, ask: "Add the handoff rules to this project's CLAUDE.md, so every new session reads handoff.md on its own?" (**Yes (Recommended)** / **No**). On Yes, append the snippet to `CLAUDE.md` (create the file if missing). Never rewrite existing CLAUDE.md content.
 
 ## Self-check (after every write)
 
