@@ -11,6 +11,8 @@ All notable changes to the `/handoff` skill. Versions follow [Semantic Versionin
 
 ### Removed
 - `hooks/hooks.json` and the `network` field from `plugin.json`.
+- The standalone shell script: the optional hook now lives as text in `docs/snapshot-hook.md`, so the repository holds no executable files.
+- The grid pattern from `assets/logo.svg` and all metadata from the icon PNG.
 
 ## [1.2.0] — 2026-12-07
 

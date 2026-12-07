@@ -41,24 +41,7 @@ The plugin is instructions only: no scripts, hooks or servers, and nothing is se
 
 ## Optional: snapshot hook for Claude Code
 
-[`extras/precompact-handoff.sh`](extras/precompact-handoff.sh) is a small shell script you can install yourself. It is not part of the plugin. Just before Claude Code compacts a conversation, it writes one Markdown file to `handoff-history/auto/` with the branch, the last 15 commits, `git status -s`, `git diff --stat` and the next step from `handoff.md`, and keeps the newest 5. It does nothing in a project without a `handoff.md`, sends nothing over the network, and never blocks compaction. Resume, Update and Rebuild read these snapshots when they exist.
-
-To install it, save the script to `~/.claude/hooks/precompact-handoff.sh`, make it executable, and add this to `~/.claude/settings.json` (merge it into an existing `"hooks"` block if you have one):
-
-```json
-{
-  "hooks": {
-    "PreCompact": [
-      {
-        "matcher": "",
-        "hooks": [
-          { "type": "command", "command": "~/.claude/hooks/precompact-handoff.sh" }
-        ]
-      }
-    ]
-  }
-}
-```
+A small shell hook, installed by hand and not part of the plugin, can save a snapshot of git state to `handoff-history/auto/` just before every compaction. It does nothing in a project without a `handoff.md` and sends nothing anywhere. See [`docs/snapshot-hook.md`](docs/snapshot-hook.md) for what it does, the script, and the three install steps.
 
 ### Optional: let every session resume on its own
 
@@ -81,7 +64,7 @@ plugins/handoff-session/          the plugin (this folder is what the directory 
     │   └── write-modes.md        Create / Update / Rebuild, self-check, history, close
     └── templates/
         └── claude-md-snippet.md  lines for a project's CLAUDE.md
-extras/precompact-handoff.sh      optional snapshot hook (installed by hand)
+docs/snapshot-hook.md             optional snapshot hook (installed by hand)
 assets/logo.svg                   logo source
 examples/handoff.md               sample filled handoff
 README.md  CHANGELOG.md  LICENSE  VERSION

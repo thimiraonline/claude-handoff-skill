@@ -26,16 +26,15 @@ Optional, Claude Code only: the project's GitHub repository offers a PreCompact 
 
 1. Check whether `handoff.md` exists in the project root, whether `handoff-history/auto/` has snapshots, and whether this session has done any work yet. Read nothing else yet.
 2. If the user's message already names a mode (e.g. `/handoff update`), skip the question and run that mode.
-3. Otherwise call AskUserQuestion with ONE single-select question:
-   - Question: "What do you want to do with the handoff?"
-   - Header: "Handoff", multiSelect: false
-   - Options (recommended one first, with "(Recommended)" in its label):
-     - **Create**: write the first handoff.md from this session (before the first /clear)
-     - **Resume**: start this fresh session from handoff.md
-     - **Update**: add this session's progress to handoff.md (before /clear)
-     - **Rebuild**: no usable chat history (e.g. cleared without a handoff); rebuild handoff.md by scanning the project
-   - Recommend: no file + this session did work → Create; no file + fresh session → Rebuild; file exists + fresh session → Resume; file exists + work done → Update.
+3. Otherwise call AskUserQuestion with ONE single-select question: question "What do you want to do with the handoff?", header "Handoff", multiSelect false, and the four options below. Put the recommended one first, with "(Recommended)" in its label. Recommend: no file + this session did work → Create; no file + fresh session → Rebuild; file exists + fresh session → Resume; file exists + work done → Update.
 4. If AskUserQuestion is unavailable, ask the same question in plain text with numbered options and wait.
+
+The four options:
+
+- **Create**: write the first handoff.md from this session (before the first /clear)
+- **Resume**: start this fresh session from handoff.md
+- **Update**: add this session's progress to handoff.md (before /clear)
+- **Rebuild**: no usable chat history (e.g. cleared without a handoff); rebuild handoff.md by scanning the project
 
 Guards on the choice:
 - Create chosen but handoff.md exists → ask: overwrite, or Update instead?

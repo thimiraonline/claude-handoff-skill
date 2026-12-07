@@ -1,3 +1,33 @@
+# Optional snapshot hook for Claude Code
+
+This hook is **not part of the Handoff Session plugin**. Install it yourself if you want an automatic safety net.
+
+Just before Claude Code compacts a conversation (a manual `/compact` or an automatic one), it writes one Markdown file to `handoff-history/auto/` in your project with the branch, the last 15 commits, `git status -s`, `git diff --stat` and the next step from `handoff.md`, and keeps the newest 5. It does nothing in a project without a `handoff.md`, sends nothing over the network, reads no credentials, and never blocks compaction. Resume, Update and Rebuild read these snapshots when they exist.
+
+## Install
+
+1. Create the file `~/.claude/hooks/precompact-handoff.sh` with the script below as its contents.
+2. Make it executable with `chmod +x ~/.claude/hooks/precompact-handoff.sh`.
+3. Add the hook to `~/.claude/settings.json` (merge it into an existing `"hooks"` block if you have one):
+
+```json
+{
+  "hooks": {
+    "PreCompact": [
+      {
+        "matcher": "",
+        "hooks": [
+          { "type": "command", "command": "~/.claude/hooks/precompact-handoff.sh" }
+        ]
+      }
+    ]
+  }
+}
+```
+
+## The script
+
+```bash
 #!/usr/bin/env bash
 # PreCompact safety net for the /handoff skill (Baton plugin).
 #
@@ -82,3 +112,4 @@ done
 
 echo "handoff: auto snapshot saved to $FILE"
 exit 0
+```
