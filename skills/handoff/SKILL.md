@@ -12,7 +12,9 @@ Files in this skill (read only what the chosen mode needs):
 - `references/mining.md`: gathering state and mining the conversation (Create, Update, Rebuild)
 - `references/write-modes.md`: Create, Update, Rebuild steps, self-check, history cleanup, close flow
 - `templates/claude-md-snippet.md`: lines to add to a project's CLAUDE.md
-- `hooks/precompact-handoff.sh`: optional hook that snapshots git state before every compaction
+- `hooks/precompact-handoff.sh`: hook that snapshots git state before every compaction, in projects that have a handoff.md (on by default when installed as the Baton plugin; optional otherwise)
+
+**Command spelling:** installed as the Baton plugin in Claude Code, this skill runs as `/baton:handoff`; installed on its own, as `/handoff`. Whenever you print a command for the user (paste prompts, reminders), use the spelling that invoked this run.
 
 ## Guards
 

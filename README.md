@@ -1,6 +1,8 @@
-# /handoff: a Claude skill for session handoffs
+<p align="center"><img src="logo.png" alt="Baton logo" width="128" height="128"></p>
 
-`/handoff` keeps one file, `handoff.md`, in your project folder. Every new Claude session picks up exactly where the last one stopped, and never retries an approach that already failed.
+# Baton: session handoffs for Claude
+
+Baton gives you one command, `/handoff`, that keeps a single file, `handoff.md`, in your project folder. Every new Claude session picks up exactly where the last one stopped, and never retries an approach that already failed.
 
 ## Why
 
@@ -10,7 +12,20 @@
 
 ## Install
 
-**Claude Code**
+**As a plugin in Claude Code (recommended)**
+
+```bash
+claude plugin marketplace add thimiraonline/claude-handoff-skill
+claude plugin install baton@thimiraonline
+```
+
+Or, inside a session: `/plugin marketplace add thimiraonline/claude-handoff-skill`, then `/plugin install baton@thimiraonline`. Start a new session and type `/baton:handoff` (plugin skills carry the plugin name as a prefix). The pre-compaction snapshot hook is included and on.
+
+**In the Claude app (claude.ai, Claude Desktop, Cowork)**
+
+In the Plugins section, add a marketplace from a GitHub repository and enter `thimiraonline/claude-handoff-skill`, then add **Baton**. Organization owners can sync the same repository for everyone from Organization settings › Plugins & skills. Hooks run only in Claude Code, so the app gets the skill without the snapshot hook.
+
+**As a plain skill (no plugin)**
 
 ```bash
 git clone https://github.com/thimiraonline/claude-handoff-skill.git
@@ -18,23 +33,7 @@ mkdir -p ~/.claude/skills
 cp -r claude-handoff-skill/skills/handoff ~/.claude/skills/
 ```
 
-Restart Claude Code, then type `/handoff`.
-
-**Claude app (claude.ai)**
-
-Download `handoff.skill` from the [latest release](https://github.com/thimiraonline/claude-handoff-skill/releases/latest) and upload it as a skill in Settings, if your plan and organization allow custom skills. The hook below is Claude Code only.
-
-**See what you get:** [`examples/handoff.md`](examples/handoff.md) is a filled-in session-3 handoff for a fictional project.
-
-### Optional: auto snapshot before every compaction (Claude Code)
-
-`skills/handoff/hooks/precompact-handoff.sh` runs just before Claude Code compacts the chat, whether you ran `/compact` or it happened automatically. It saves branch, recent commits, uncommitted changes and the current next step to `handoff-history/auto/`, and keeps the newest 5. It only acts in a git repo or a folder with `handoff.md`, and it never blocks compaction.
-
-```bash
-chmod +x ~/.claude/skills/handoff/hooks/precompact-handoff.sh
-```
-
-Then add this to `~/.claude/settings.json` (merge it into an existing `"hooks"` block if you have one):
+The command is then `/handoff`. To get the snapshot hook this way, add it to `~/.claude/settings.json` yourself:
 
 ```json
 {
@@ -51,15 +50,29 @@ Then add this to `~/.claude/settings.json` (merge it into an existing `"hooks"` 
 }
 ```
 
-Resume, Update and Rebuild all read these snapshots, so work done after the last handoff is no longer lost.
+**See what you get:** [`examples/handoff.md`](examples/handoff.md) is a filled-in session-3 handoff for a fictional project.
+
+## What the plugin runs
+
+Baton is instructions plus one shell script. Everything it does is local to your project:
+
+- **The skill** reads your project files and git state, and writes `handoff.md`, `handoff-history/`, and (only if you say yes) a short block in `CLAUDE.md` and a `.gitignore` line. On "Close session", it makes a git commit of this session's files only after you say yes.
+- **The hook** (`skills/handoff/hooks/precompact-handoff.sh`) runs just before Claude Code compacts a conversation. It does nothing unless the project root already has a `handoff.md`. When it runs, it writes one Markdown file to `handoff-history/auto/` with the branch, the last 15 commits, `git status -s`, `git diff --stat` and the next step from `handoff.md`, and keeps the newest 5. It sends nothing over the network, reads no credentials, installs nothing, and never blocks compaction.
+
+Resume, Update and Rebuild read these snapshots, so work done after the last handoff is not lost.
 
 ### Optional: let every session resume on its own
 
-On Create and Rebuild, the skill offers to append a short `## Session handoff` block to the project's `CLAUDE.md` (see `skills/handoff/templates/claude-md-snippet.md`). With it, a new session runs `/handoff resume` by itself, and Claude reminds you to run `/handoff update` before you clear.
+On Create and Rebuild, the skill offers to append a short `## Session handoff` block to the project's `CLAUDE.md` (see `skills/handoff/templates/claude-md-snippet.md`). With it, a new session resumes by itself, and Claude reminds you to update the handoff before you clear.
 
 ## Files
 
 ```
+.claude-plugin/
+├── plugin.json                   plugin manifest (name, version, icon)
+└── marketplace.json              lets Claude install it from this repo
+hooks/hooks.json                  registers the PreCompact hook
+logo.png  assets/logo.svg         plugin icon
 README.md  CHANGELOG.md  LICENSE  VERSION
 examples/handoff.md               sample filled handoff
 skills/handoff/
@@ -71,14 +84,14 @@ skills/handoff/
 ├── templates/
 │   └── claude-md-snippet.md      lines for a project's CLAUDE.md
 └── hooks/
-    └── precompact-handoff.sh     optional PreCompact snapshot hook
+    └── precompact-handoff.sh     PreCompact snapshot hook
 ```
 
 Resume loads only `SKILL.md`; the reference files load only for Create, Update and Rebuild.
 
 ## Usage
 
-Type `/handoff`. Claude shows a single-choice question with four options and marks one **(Recommended)** based on whether `handoff.md` exists and whether this session has done any work.
+Type `/baton:handoff` (plugin) or `/handoff` (plain skill). The examples below use `/handoff`. Claude shows a single-choice question with four options and marks one **(Recommended)** based on whether `handoff.md` exists and whether this session has done any work.
 
 | Option | Use it when | What you do |
 | --- | --- | --- |
@@ -150,7 +163,7 @@ On Create and Rebuild, the skill asks two questions once and records the answers
 
 ## Version
 
-Current version: **1.1.0** (see [`VERSION`](VERSION) and [`CHANGELOG.md`](CHANGELOG.md)). Each release on GitHub carries a ready-to-upload `handoff.skill`.
+Current version: **1.2.0** (see [`VERSION`](VERSION) and [`CHANGELOG.md`](CHANGELOG.md)). The plugin version lives in `.claude-plugin/plugin.json`; raise it with every release so installed copies update.
 
 ## License
 

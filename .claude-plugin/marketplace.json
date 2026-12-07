@@ -1,0 +1,18 @@
+{
+  "name": "thimiraonline",
+  "description": "Claude plugins by Thimira Madhusanka Thenuwara",
+  "owner": {
+    "name": "Thimira Madhusanka Thenuwara",
+    "email": "thimirathenuwara@gmail.com",
+    "url": "https://thimirathenuwara.com"
+  },
+  "plugins": [
+    {
+      "name": "baton",
+      "source": "./",
+      "description": "Session handoffs: one /handoff command to Create, Resume, Update or Rebuild a project handoff.md so work survives /clear and new sessions.",
+      "category": "productivity",
+      "keywords": ["handoff", "context", "session"]
+    }
+  ]
+}

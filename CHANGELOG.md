@@ -2,6 +2,17 @@
 
 All notable changes to the `/handoff` skill. Versions follow [Semantic Versioning](https://semver.org/): major for changes that break existing `handoff.md` files, minor for new features, patch for fixes.
 
+## [1.2.0] — 2026-12-07
+
+### Added
+- Packaged as the **Baton** plugin: `.claude-plugin/plugin.json` (with icon), `.claude-plugin/marketplace.json`, and `hooks/hooks.json`, so Claude Code and the Claude app can install it straight from this repository.
+- Logo (`logo.png`, source in `assets/logo.svg`).
+- README section that lists everything the plugin runs and writes.
+
+### Changed
+- The PreCompact hook now acts only in projects that already have a `handoff.md`, uses `CLAUDE_PROJECT_DIR`, and no longer needs Python.
+- The skill prints `/baton:handoff` in prompts when it runs as the plugin, `/handoff` otherwise.
+
 ## [1.1.0] — 2026-12-07
 
 ### Added
