@@ -2,6 +2,16 @@
 
 All notable changes to the `/handoff` skill. Versions follow [Semantic Versioning](https://semver.org/): major for changes that break existing `handoff.md` files, minor for new features, patch for fixes.
 
+## [1.3.0] — 2026-12-07
+
+### Changed
+- Renamed the plugin from Baton to **Handoff Session** (`handoff-session`); "baton" is already used in Anthropic's directory. In Claude Code the command is now `/handoff-session:handoff`.
+- Moved the plugin into `plugins/handoff-session/`, with its icon at `.claude-plugin/icon.png`, its own README and LICENSE.
+- The plugin is now instructions only, to meet the directory's rules for unverified publishers. The PreCompact snapshot hook moved to `extras/precompact-handoff.sh` as an optional manual install for Claude Code.
+
+### Removed
+- `hooks/hooks.json` and the `network` field from `plugin.json`.
+
 ## [1.2.0] — 2026-12-07
 
 ### Added

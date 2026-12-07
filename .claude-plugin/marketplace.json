@@ -8,11 +8,15 @@
   },
   "plugins": [
     {
-      "name": "baton",
-      "source": "./",
+      "name": "handoff-session",
+      "source": "./plugins/handoff-session",
       "description": "Session handoffs: one /handoff command to Create, Resume, Update or Rebuild a project handoff.md so work survives /clear and new sessions.",
       "category": "productivity",
-      "keywords": ["handoff", "context", "session"]
+      "keywords": [
+        "handoff",
+        "context",
+        "session"
+      ]
     }
   ]
 }
