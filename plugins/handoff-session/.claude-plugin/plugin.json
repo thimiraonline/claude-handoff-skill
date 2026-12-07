@@ -20,7 +20,5 @@
     "clear",
     "productivity"
   ],
-  "icon": "./.claude-plugin/icon.png",
-  "documentationUrl": "https://github.com/thimiraonline/claude-handoff-skill#readme",
-  "supportUrl": "https://github.com/thimiraonline/claude-handoff-skill/issues"
+  "icon": "./.claude-plugin/icon.png"
 }
