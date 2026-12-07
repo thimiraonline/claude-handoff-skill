@@ -67,7 +67,7 @@ plugins/handoff-session/          the plugin (this folder is what the directory 
 docs/snapshot-hook.md             optional snapshot hook (installed by hand)
 assets/logo.svg                   logo source
 examples/handoff.md               sample filled handoff
-README.md  CHANGELOG.md  LICENSE  VERSION
+README.md  CHANGELOG.md  LICENSE
 ```
 
 Resume loads only `SKILL.md`; the reference files load only for Create, Update and Rebuild.
@@ -146,7 +146,7 @@ On Create and Rebuild, the skill asks two questions once and records the answers
 
 ## Version
 
-Current version: **1.3.0** (see [`VERSION`](VERSION) and [`CHANGELOG.md`](CHANGELOG.md)). The plugin version lives in `plugins/handoff-session/.claude-plugin/plugin.json`; raise it with every release so installed copies update.
+Current version: **1.3.0** (see [`CHANGELOG.md`](CHANGELOG.md)). The plugin version lives in `plugins/handoff-session/.claude-plugin/plugin.json`; raise it with every release so installed copies update.
 
 ## License
 

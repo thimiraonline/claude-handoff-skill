@@ -13,6 +13,7 @@ All notable changes to the `/handoff` skill. Versions follow [Semantic Versionin
 - `hooks/hooks.json` and the `network` field from `plugin.json`.
 - The standalone shell script: the optional hook now lives as text in `docs/snapshot-hook.md`, so the repository holds no executable files.
 - The grid pattern from `assets/logo.svg` and all metadata from the icon PNG.
+- The `VERSION` file: the version now lives only in `plugins/handoff-session/.claude-plugin/plugin.json` and this changelog.
 
 ## [1.2.0] — 2026-12-07
 
