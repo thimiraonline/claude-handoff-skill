@@ -1,7 +1,7 @@
 {
-  "name": "handoff-session",
-  "displayName": "Handoff Session",
-  "version": "1.3.0",
+  "name": "handoff-before-clear",
+  "displayName": "Handoff before Clear",
+  "version": "1.4.0",
   "description": "One /handoff command that keeps a handoff.md in your project so every new Claude session continues where the last one stopped and never repeats a failed approach. Create, Resume, Update or Rebuild from a single menu.",
   "author": {
     "name": "Thimira Madhusanka Thenuwara",

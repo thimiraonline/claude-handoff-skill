@@ -8,8 +8,8 @@
   },
   "plugins": [
     {
-      "name": "handoff-session",
-      "source": "./plugins/handoff-session",
+      "name": "handoff-before-clear",
+      "source": "./plugins/handoff-before-clear",
       "description": "Session handoffs: one /handoff command to Create, Resume, Update or Rebuild a project handoff.md so work survives /clear and new sessions.",
       "category": "productivity",
       "keywords": [

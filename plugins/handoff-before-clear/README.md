@@ -1,16 +1,16 @@
-# Handoff Session
+# Handoff before Clear
 
-Handoff Session gives Claude one command, `/handoff`, that keeps a single file, `handoff.md`, in your project folder. Every new session picks up exactly where the last one stopped, and never retries an approach that already failed.
+Handoff before Clear gives Claude one command, `/handoff`, that keeps a single file, `handoff.md`, in your project folder. Every new session picks up exactly where the last one stopped, and never retries an approach that already failed.
 
-Long conversations get worse as they grow, and `/compact` carries old dead ends forward inside its summary. Handoff Session writes down what matters instead: the goal, current state, files involved, what changed, what failed and why, and the next step. You then clear the chat and start fresh from that file.
+Long conversations get worse as they grow, and `/compact` carries old dead ends forward inside its summary. Handoff before Clear writes down what matters instead: the goal, current state, files involved, what changed, what failed and why, and the next step. You then clear the chat and start fresh from that file.
 
 ## Install
 
-In Claude Code, run `/plugin install handoff-session --marketplace thimiraonline/claude-handoff-skill`. In the Claude app, add it from the directory or from the Plugins section.
+In Claude Code, run `/plugin install handoff-before-clear --marketplace thimiraonline/claude-handoff-skill`. In the Claude app, add it from the directory or from the Plugins section.
 
 ## How to use it
 
-Run the command (in Claude Code it is `/handoff-session:handoff`). Claude asks what you want to do and recommends one option:
+Run the command (in Claude Code it is `/handoff-before-clear:handoff`). Claude asks what you want to do and recommends one option:
 
 | Option | Use it when | What happens |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ You can skip the menu by naming the mode, for example `/handoff update`.
 
 ## What it reads and writes
 
-Handoff Session is instructions only. It contains no scripts, hooks or servers, and it sends nothing over the network.
+Handoff before Clear is instructions only. It contains no scripts, hooks or servers, and it sends nothing over the network.
 
 - It reads your project files and git state (branch, log, status, diff).
 - It writes `handoff.md` and `handoff-history/` in your project folder.

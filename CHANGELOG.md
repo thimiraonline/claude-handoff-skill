@@ -2,6 +2,15 @@
 
 All notable changes to the `/handoff` skill. Versions follow [Semantic Versioning](https://semver.org/): major for changes that break existing `handoff.md` files, minor for new features, patch for fixes.
 
+## [1.4.0] — 2026-12-07
+
+### Changed
+- Renamed the plugin to **Handoff before Clear** (`handoff-before-clear`): "handoff-session" was too close to another plugin's name in Anthropic's directory. In Claude Code the command is now `/handoff-before-clear:handoff`; as a plain skill it stays `/handoff`.
+- Plugin folder is now `plugins/handoff-before-clear/`.
+
+### Removed
+- The `VERSION` file and the `documentationUrl`, `supportUrl` and `icon` fields from `plugin.json`. The icon stays at the default `.claude-plugin/icon.png`.
+
 ## [1.3.0] — 2026-12-07
 
 ### Changed

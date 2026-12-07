@@ -14,7 +14,7 @@ Files in this skill (read only what the chosen mode needs):
 - `templates/session-rules-snippet.md`: lines to add to a project's CLAUDE.md
 Optional, Claude Code only: the project's GitHub repository offers a PreCompact hook that the user can install themselves. It saves snapshots to `handoff-history/auto/` before each compaction. This skill only reads those snapshots when they exist; it never installs or runs the hook.
 
-**Command spelling:** installed as the Handoff Session plugin in Claude Code, this skill runs as `/handoff-session:handoff`; installed on its own, as `/handoff`. Whenever you print a command for the user (paste prompts, reminders), use the spelling that invoked this run.
+**Command spelling:** installed as the Handoff before Clear plugin in Claude Code, this skill runs as `/handoff-before-clear:handoff`; installed on its own, as `/handoff`. Whenever you print a command for the user (paste prompts, reminders), use the spelling that invoked this run.
 
 ## Guards
 

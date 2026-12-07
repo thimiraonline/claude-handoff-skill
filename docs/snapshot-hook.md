@@ -1,6 +1,6 @@
 # Optional snapshot hook for Claude Code
 
-This hook is **not part of the Handoff Session plugin**. Install it yourself if you want an automatic safety net.
+This hook is **not part of the Handoff before Clear plugin**. Install it yourself if you want an automatic safety net.
 
 Just before Claude Code compacts a conversation (a manual `/compact` or an automatic one), it writes one Markdown file to `handoff-history/auto/` in your project with the branch, the last 15 commits, `git status -s`, `git diff --stat` and the next step from `handoff.md`, and keeps the newest 5. It does nothing in a project without a `handoff.md`, sends nothing over the network, reads no credentials, and never blocks compaction. Resume, Update and Rebuild read these snapshots when they exist.
 

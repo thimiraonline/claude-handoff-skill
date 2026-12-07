@@ -1,8 +1,8 @@
-<p align="center"><img src="plugins/handoff-session/.claude-plugin/icon.png" alt="Handoff Session logo" width="128" height="128"></p>
+<p align="center"><img src="plugins/handoff-before-clear/.claude-plugin/icon.png" alt="Handoff before Clear logo" width="128" height="128"></p>
 
-# Handoff Session: session handoffs for Claude
+# Handoff before Clear: session handoffs for Claude
 
-Handoff Session gives you one command, `/handoff`, that keeps a single file, `handoff.md`, in your project folder. Every new Claude session picks up exactly where the last one stopped, and never retries an approach that already failed.
+Handoff before Clear gives you one command, `/handoff`, that keeps a single file, `handoff.md`, in your project folder. Every new Claude session picks up exactly where the last one stopped, and never retries an approach that already failed.
 
 ## Why
 
@@ -16,18 +16,18 @@ Handoff Session gives you one command, `/handoff`, that keeps a single file, `ha
 
 ```bash
 claude plugin marketplace add thimiraonline/claude-handoff-skill
-claude plugin install handoff-session@thimiraonline
+claude plugin install handoff-before-clear@thimiraonline
 ```
 
-Or, inside a session: `/plugin marketplace add thimiraonline/claude-handoff-skill`, then `/plugin install handoff-session@thimiraonline`. Start a new session and type `/handoff-session:handoff` (plugin skills carry the plugin name as a prefix).
+Or, inside a session: `/plugin marketplace add thimiraonline/claude-handoff-skill`, then `/plugin install handoff-before-clear@thimiraonline`. Start a new session and type `/handoff-before-clear:handoff` (plugin skills carry the plugin name as a prefix).
 
 **In the Claude app (claude.ai, Claude Desktop, Cowork)**
 
-In the Plugins section, add a marketplace from a GitHub repository and enter `thimiraonline/claude-handoff-skill`, then add **Handoff Session**. Organization owners can sync the same repository for everyone from Organization settings › Plugins & skills.
+In the Plugins section, add a marketplace from a GitHub repository and enter `thimiraonline/claude-handoff-skill`, then add **Handoff before Clear**. Organization owners can sync the same repository for everyone from Organization settings › Plugins & skills.
 
 **As a plain skill (no plugin)**
 
-Copy the folder `plugins/handoff-session/skills/handoff` into `~/.claude/skills/`. The command is then `/handoff`.
+Copy the folder `plugins/handoff-before-clear/skills/handoff` into `~/.claude/skills/`. The command is then `/handoff`.
 
 **See what you get:** [`examples/handoff.md`](examples/handoff.md) is a filled-in session-3 handoff for a fictional project.
 
@@ -51,7 +51,7 @@ On Create and Rebuild, the skill offers to append a short `## Session handoff` b
 
 ```
 .claude-plugin/marketplace.json   lets Claude install the plugin from this repo
-plugins/handoff-session/          the plugin (this folder is what the directory lists)
+plugins/handoff-before-clear/          the plugin (this folder is what the directory lists)
 ├── .claude-plugin/
 │   ├── plugin.json               name, version, icon
 │   └── icon.png                  plugin icon
@@ -74,7 +74,7 @@ Resume loads only `SKILL.md`; the reference files load only for Create, Update a
 
 ## Usage
 
-Type `/handoff-session:handoff` (plugin) or `/handoff` (plain skill). The examples below use `/handoff`. Claude shows a single-choice question with four options and marks one **(Recommended)** based on whether `handoff.md` exists and whether this session has done any work.
+Type `/handoff-before-clear:handoff` (plugin) or `/handoff` (plain skill). The examples below use `/handoff`. Claude shows a single-choice question with four options and marks one **(Recommended)** based on whether `handoff.md` exists and whether this session has done any work.
 
 | Option | Use it when | What you do |
 | --- | --- | --- |
@@ -146,7 +146,7 @@ On Create and Rebuild, the skill asks two questions once and records the answers
 
 ## Version
 
-Current version: **1.3.0** (see [`CHANGELOG.md`](CHANGELOG.md)). The plugin version lives in `plugins/handoff-session/.claude-plugin/plugin.json`; raise it with every release so installed copies update.
+Current version: **1.4.0** (see [`CHANGELOG.md`](CHANGELOG.md)). The plugin version lives in `plugins/handoff-before-clear/.claude-plugin/plugin.json`; raise it with every release so installed copies update.
 
 ## License
 
