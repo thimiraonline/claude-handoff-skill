@@ -22,7 +22,9 @@ Restart Claude Code, then type `/handoff`.
 
 **Claude app (claude.ai)**
 
-Zip the `skills/handoff` folder (with `SKILL.md` inside) and upload it as a skill in Settings, if your plan and organization allow custom skills. The hook below is Claude Code only.
+Download `handoff.skill` from the [latest release](https://github.com/thimiraonline/claude-handoff-skill/releases/latest) and upload it as a skill in Settings, if your plan and organization allow custom skills. The hook below is Claude Code only.
+
+**See what you get:** [`examples/handoff.md`](examples/handoff.md) is a filled-in session-3 handoff for a fictional project.
 
 ### Optional: auto snapshot before every compaction (Claude Code)
 
@@ -58,6 +60,8 @@ On Create and Rebuild, the skill offers to append a short `## Session handoff` b
 ## Files
 
 ```
+README.md  CHANGELOG.md  LICENSE  VERSION
+examples/handoff.md               sample filled handoff
 skills/handoff/
 ├── SKILL.md                      menu, rules, Resume mode
 ├── references/
@@ -143,6 +147,14 @@ On Create and Rebuild, the skill asks two questions once and records the answers
 - Always read section 05 before clearing.
 - Correct mistakes before `/clear`; afterwards the context is gone.
 - Commit `handoff.md` so its history travels with the code.
+
+## Version
+
+Current version: **1.1.0** (see [`VERSION`](VERSION) and [`CHANGELOG.md`](CHANGELOG.md)). Each release on GitHub carries a ready-to-upload `handoff.skill`.
+
+## License
+
+[MIT](LICENSE) © 2026 Thimira Madhusanka Thenuwara.
 
 ## Credits
 
