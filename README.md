@@ -22,7 +22,55 @@ Restart Claude Code, then type `/handoff`.
 
 **Claude app (claude.ai)**
 
-Zip the `skills/handoff` folder (with `SKILL.md` inside) and upload it as a skill in Settings, if your plan and organization allow custom skills.
+Zip the `skills/handoff` folder (with `SKILL.md` inside) and upload it as a skill in Settings, if your plan and organization allow custom skills. The hook below is Claude Code only.
+
+### Optional: auto snapshot before every compaction (Claude Code)
+
+`skills/handoff/hooks/precompact-handoff.sh` runs just before Claude Code compacts the chat, whether you ran `/compact` or it happened automatically. It saves branch, recent commits, uncommitted changes and the current next step to `handoff-history/auto/`, and keeps the newest 5. It only acts in a git repo or a folder with `handoff.md`, and it never blocks compaction.
+
+```bash
+chmod +x ~/.claude/skills/handoff/hooks/precompact-handoff.sh
+```
+
+Then add this to `~/.claude/settings.json` (merge it into an existing `"hooks"` block if you have one):
+
+```json
+{
+  "hooks": {
+    "PreCompact": [
+      {
+        "matcher": "",
+        "hooks": [
+          { "type": "command", "command": "~/.claude/skills/handoff/hooks/precompact-handoff.sh" }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Resume, Update and Rebuild all read these snapshots, so work done after the last handoff is no longer lost.
+
+### Optional: let every session resume on its own
+
+On Create and Rebuild, the skill offers to append a short `## Session handoff` block to the project's `CLAUDE.md` (see `skills/handoff/templates/claude-md-snippet.md`). With it, a new session runs `/handoff resume` by itself, and Claude reminds you to run `/handoff update` before you clear.
+
+## Files
+
+```
+skills/handoff/
+├── SKILL.md                      menu, rules, Resume mode
+├── references/
+│   ├── template.md               handoff.md structure
+│   ├── mining.md                 gathering state + conversation mining
+│   └── write-modes.md            Create / Update / Rebuild, self-check, history, close
+├── templates/
+│   └── claude-md-snippet.md      lines for a project's CLAUDE.md
+└── hooks/
+    └── precompact-handoff.sh     optional PreCompact snapshot hook
+```
+
+Resume loads only `SKILL.md`; the reference files load only for Create, Update and Rebuild.
 
 ## Usage
 
@@ -80,6 +128,13 @@ After Create, Update or Rebuild, Claude asks **"Close this session?"**
 - **No:** keep working; run `/handoff update` before you clear.
 
 Every Update first saves the previous file in `handoff-history/`, so nothing is lost.
+
+## History settings
+
+On Create and Rebuild, the skill asks two questions once and records the answers in the handoff header (`_History: keep 10 snapshots · committed_`):
+
+- **Commit `handoff-history/` to git, or keep it out** (adds it to `.gitignore`). `handoff.md` itself is always committed.
+- **How many old snapshots to keep:** 10 (default), 5 or all. Update deletes the oldest beyond that. Auto snapshots from the hook are capped at 5.
 
 ## Best practices
 
