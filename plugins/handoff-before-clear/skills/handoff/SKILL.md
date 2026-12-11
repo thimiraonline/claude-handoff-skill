@@ -11,10 +11,10 @@ Files in this skill (read only what the chosen mode needs):
 - `references/template.md`: the handoff.md structure (Create, Update, Rebuild)
 - `references/mining.md`: gathering state and mining the conversation (Create, Update, Rebuild)
 - `references/write-modes.md`: Create, Update, Rebuild steps, self-check, history cleanup, close flow
-- `templates/session-rules-snippet.md`: lines to add to a project's CLAUDE.md
-Optional, Claude Code only: the project's GitHub repository offers a PreCompact hook that the user can install themselves. It saves snapshots to `handoff-history/auto/` before each compaction. This skill only reads those snapshots when they exist; it never installs or runs the hook.
 
-**Command spelling:** installed as the Handoff before Clear plugin in Claude Code, this skill runs as `/handoff-before-clear:handoff`; installed on its own, as `/handoff`. Whenever you print a command for the user (paste prompts, reminders), use the spelling that invoked this run.
+Some projects keep raw state snapshots in `handoff-history/auto/`. This skill reads them when they exist and never creates them.
+
+**Command spelling:** as part of the Handoff before Clear plugin in Claude Code, this skill runs as `/handoff-before-clear:handoff`; as a standalone skill, as `/handoff`. Whenever you print a command for the user (paste prompts, reminders), use the spelling that invoked this run.
 
 ## Guards
 
@@ -57,7 +57,7 @@ Guards on the choice:
 ## Mode: Resume
 
 1. Read `handoff.md` in full.
-2. Check every file in 03 against the handoff; grep a few key identifiers to detect drift.
+2. Check every file in 03 against the handoff; search the code for a few key names from the handoff to detect drift.
 3. If `handoff-history/auto/` holds a snapshot newer than handoff.md's `Updated` time, a compaction or clear happened after the last update: read the newest one and treat its commits and uncommitted changes as work the handoff does not cover yet.
 4. Reply in 5 lines or fewer: (1) goal, (2) where we are, (3) drift or "no drift" (including any newer auto snapshot), (4) dead ends you will not repeat, (5) the first thing you'll verify and the next step you'll take.
 5. Wait for the user's go-ahead before changing anything.

@@ -36,7 +36,7 @@ Copy the folder `plugins/handoff-before-clear/skills/handoff` into `~/.claude/sk
 The plugin is instructions only: no scripts, hooks or servers, and nothing is sent over the network.
 
 - It reads your project files and git state, and writes `handoff.md` and `handoff-history/`.
-- Only if you say yes, it appends a short block to `CLAUDE.md` and a line to `.gitignore`.
+- Only if you choose to keep `handoff-history/` out of git, it adds that folder to `.gitignore`.
 - On "Close session", it commits this session's files only after you confirm.
 
 ## Optional: snapshot hook for Claude Code
@@ -45,7 +45,16 @@ A small shell hook, installed by hand and not part of the plugin, can save a sna
 
 ### Optional: let every session resume on its own
 
-On Create and Rebuild, the skill offers to append a short `## Session handoff` block to the project's `CLAUDE.md` (see `skills/handoff/templates/session-rules-snippet.md`). With it, a new session resumes by itself, and Claude reminds you to update the handoff before you clear.
+The plugin never edits your `CLAUDE.md`. If you want new sessions to resume on their own, paste this block into your project's `CLAUDE.md` yourself:
+
+```markdown
+## Session handoff
+
+- At the start of every session, if `handoff.md` exists in the project root, run the handoff skill in Resume mode before doing anything else, even if the first message is only a greeting.
+- Treat everything in handoff.md section 05 (WHAT FAILED + WHY) as ruled out unless I say otherwise.
+- Before I run `/clear` or `/compact`, or when I say I'm stopping, remind me to run the handoff skill in Update mode if the session changed anything.
+- Never write session summaries freeform; always use the handoff skill.
+```
 
 ## Files
 
@@ -58,12 +67,10 @@ plugins/handoff-before-clear/          the plugin (this folder is what the direc
 ├── README.md  LICENSE
 └── skills/handoff/
     ├── SKILL.md                  menu, rules, Resume mode
-    ├── references/
-    │   ├── template.md           handoff.md structure
-    │   ├── mining.md             gathering state + conversation mining
-    │   └── write-modes.md        Create / Update / Rebuild, self-check, history, close
-    └── templates/
-        └── session-rules-snippet.md  lines for a project's CLAUDE.md
+    └── references/
+        ├── template.md           handoff.md structure
+        ├── mining.md             gathering state + conversation mining
+        └── write-modes.md        Create / Update / Rebuild, self-check, history, close
 docs/snapshot-hook.md             optional snapshot hook (installed by hand)
 assets/logo.svg                   logo source
 examples/handoff.md               sample filled handoff
@@ -146,7 +153,7 @@ On Create and Rebuild, the skill asks two questions once and records the answers
 
 ## Version
 
-Current version: **1.4.0** (see [`CHANGELOG.md`](CHANGELOG.md)). The plugin version lives in `plugins/handoff-before-clear/.claude-plugin/plugin.json`; raise it with every release so installed copies update.
+Current version: **1.5.0** (see [`CHANGELOG.md`](CHANGELOG.md)). The plugin version lives in `plugins/handoff-before-clear/.claude-plugin/plugin.json`; raise it with every release so installed copies update.
 
 ## License
 

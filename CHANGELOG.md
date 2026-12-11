@@ -2,6 +2,17 @@
 
 All notable changes to the `/handoff` skill. Versions follow [Semantic Versioning](https://semver.org/): major for changes that break existing `handoff.md` files, minor for new features, patch for fixes.
 
+## [1.5.0] — 2026-12-11
+
+Changes to pass Anthropic's directory review. What the skill does is unchanged apart from the first item.
+
+### Removed
+- The offer to append a "Session handoff" block to a project's `CLAUDE.md`. The block is now in the top-level README for people to paste themselves; the plugin never edits that file.
+- Install line, web address and the word "hook" from the plugin's README and skill files; `author.email` and `author.url` from `plugin.json`.
+
+### Changed
+- Shell commands in the skill's instructions are now described in plain words (for example "the last 20 commits" instead of the command). Claude still gathers the same information.
+
 ## [1.4.0] — 2026-12-07
 
 ### Changed
