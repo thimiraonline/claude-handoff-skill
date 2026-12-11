@@ -1,11 +1,11 @@
 ---
 name: handoff
-description: "One /handoff command: asks via multiple choice whether to Create, Resume, Update or Rebuild the project's handoff.md, then does it. Use for /handoff or any handoff request."
+description: "One /handoff command: asks via multiple choice whether to Create, Resume, Update or Rebuild the project's handoff file, then does it. Use for /handoff or any handoff request."
 ---
 
 # Handoff
 
-Keeps a single `handoff.md` in the project root so a fresh session can continue with zero loss of context and never repeats a failed approach. Ideas adapted from REMvisual/claude-handoff (MIT).
+Keeps a single `handoff.md` in the project root so a fresh session can continue with zero loss of context and never repeats a failed approach.
 
 Files in this skill (read only what the chosen mode needs):
 - `references/template.md`: the handoff.md structure (Create, Update, Rebuild)
@@ -14,7 +14,7 @@ Files in this skill (read only what the chosen mode needs):
 
 Some projects keep raw state snapshots in `handoff-history/auto/`. This skill reads them when they exist and never creates them.
 
-**Command spelling:** as part of the Handoff before Clear plugin in Claude Code, this skill runs as `/handoff-before-clear:handoff`; as a standalone skill, as `/handoff`. Whenever you print a command for the user (paste prompts, reminders), use the spelling that invoked this run.
+**Command spelling:** as part of the Handoff before Clear plugin in Claude Code, this skill's command carries the plugin name as a prefix; as a standalone skill, it is `/handoff`. Whenever you print a command for the user (paste prompts, reminders), use the exact command name that started this run.
 
 ## Guards
 

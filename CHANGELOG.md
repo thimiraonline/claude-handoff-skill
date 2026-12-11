@@ -2,6 +2,11 @@
 
 All notable changes to the `/handoff` skill. Versions follow [Semantic Versioning](https://semver.org/): major for changes that break existing `handoff.md` files, minor for new features, patch for fixes.
 
+## [1.5.1] — 2026-12-11
+
+### Changed
+- Removed text that looks like a web address from the plugin files: "handoff.md" in the plugin and skill descriptions (".md" is also a domain ending), the plugin-prefixed command name, a repository path in the skill, and the `homepage` and `repository` fields in `plugin.json`.
+
 ## [1.5.0] — 2026-12-11
 
 Changes to pass Anthropic's directory review. What the skill does is unchanged apart from the first item.

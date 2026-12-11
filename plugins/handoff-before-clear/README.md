@@ -6,7 +6,7 @@ Long conversations get worse as they grow, and `/compact` carries old dead ends 
 
 ## How to use it
 
-Run the command (in Claude Code it is `/handoff-before-clear:handoff`). Claude asks what you want to do and recommends one option:
+Run the handoff command (in Claude Code it carries the plugin name as a prefix). Claude asks what you want to do and recommends one option:
 
 | Option | Use it when | What happens |
 | --- | --- | --- |

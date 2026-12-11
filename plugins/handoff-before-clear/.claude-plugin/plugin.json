@@ -1,13 +1,11 @@
 {
   "name": "handoff-before-clear",
   "displayName": "Handoff before Clear",
-  "version": "1.5.0",
-  "description": "One /handoff command that keeps a handoff.md in your project so every new Claude session continues where the last one stopped and never repeats a failed approach. Create, Resume, Update or Rebuild from a single menu.",
+  "version": "1.5.1",
+  "description": "One handoff command that keeps a single handoff file in your project, so every new Claude session continues where the last one stopped and never repeats a failed approach. Create, Resume, Update or Rebuild from one menu.",
   "author": {
     "name": "Thimira Madhusanka Thenuwara"
   },
-  "homepage": "https://github.com/thimiraonline/claude-handoff-skill#readme",
-  "repository": "https://github.com/thimiraonline/claude-handoff-skill",
   "license": "MIT",
   "keywords": [
     "handoff",
